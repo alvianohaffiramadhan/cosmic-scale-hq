@@ -1,0 +1,5 @@
+# Optional custom logo PNGs for the top hook badge:
+# - logo_antigravity.png
+# - logo_blender.png
+# - logo_nasa.png
+# If omitted, scripts/generate_hud.py generates clean minimalist text badges automatically.

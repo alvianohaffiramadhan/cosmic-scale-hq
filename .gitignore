@@ -1,0 +1,29 @@
+# Output & rendered media
+output/
+frames/
+*.blend1
+*.mp4
+*.mov
+*.mkv
+*.zip
+contact_sheet.jpg
+
+# Downloaded high-res textures (re-fetch via scripts/download_assets.py)
+assets/textures/*.jpg
+assets/textures/*.jpeg
+assets/textures/*.png
+assets/textures/*.tif
+assets/textures/*.tiff
+assets/textures/manifest.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db

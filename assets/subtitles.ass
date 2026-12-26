@@ -1,0 +1,22 @@
+[Script Info]
+Title: Cosmic Scale Comparison - Continuous Zoom-Out (alvdeen)
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,34,&H00F8F5EE,&H00F8F5EE,&H66000000,&H80000000,0,0,0,0,100,100,0.4,0,1,1.6,1.2,2,72,72,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.00,Default,,0,0,0,,Semua yang kamu tahu ada di layar ini. Lihat seberapa kecil kita.
+Dialogue: 0,0:00:04.00,0:00:09.00,Default,,0,0,0,,Mundur perlahan. Kelereng kaca ini berada di atas kota penuh cahaya dan baja.
+Dialogue: 0,0:00:09.00,0:00:15.00,Default,,0,0,0,,Terus menjauh. Gedung-gedung larut dalam awan, melengkung menjadi batas langit yang rapuh.
+Dialogue: 0,0:00:15.00,0:00:22.00,Default,,0,0,0,,Bumi. Setiap kenangan, setiap ujian, setiap jiwa—hidup di satu kerak yang tipis.
+Dialogue: 0,0:00:22.00,0:00:29.00,Default,,0,0,0,,Sekarang lihat, bagaimana ia lenyap di samping Matahari.
+Dialogue: 0,0:00:29.00,0:00:36.00,Default,,0,0,0,,Bahkan seluruh tata surya hanyalah debu di lengan spiral Bima Sakti.
+Dialogue: 0,0:00:36.00,0:00:40.00,Default,,0,0,0,,Dan galaksi kita? Hanya satu percikan di antara miliaran galaksi, di semesta yang terus Allah luaskan.
