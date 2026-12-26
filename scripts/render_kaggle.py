@@ -252,8 +252,8 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     parser.add_argument(
         "--samples",
         type=int,
-        default=48,
-        help="EEVEE Next sample count (default: 48).",
+        default=32,
+        help="EEVEE Next sample count (default: 32).",
     )
     parser.add_argument(
         "--rebuild",
