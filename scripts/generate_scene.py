@@ -557,34 +557,34 @@ def _make_architectural_glass_material() -> bpy.types.Material:
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
-    set_socket(bsdf, ("Base Color",), (0.022, 0.036, 0.058, 1.0))
-    set_socket(bsdf, ("Coat Weight", "Clearcoat"), 0.75)
-    set_socket(bsdf, ("Coat Roughness", "Clearcoat Roughness"), 0.08)
+    set_socket(bsdf, ("Base Color",), (0.012, 0.020, 0.036, 1.0))
+    set_socket(bsdf, ("Coat Weight", "Clearcoat"), 0.78)
+    set_socket(bsdf, ("Coat Roughness", "Clearcoat Roughness"), 0.07)
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
-    # Fine mullion grid for curtain wall panels
+    # Dense fine mullion grid so facades read as sleek glass, not checkerboard
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.0
-    brick.inputs["Scale"].default_value = 18.0
-    brick.inputs["Mortar Size"].default_value = 0.08
-    brick.inputs["Mortar Smooth"].default_value = 0.02
-    brick.inputs["Brick Width"].default_value = 0.38
-    brick.inputs["Row Height"].default_value = 0.20
-    brick.inputs["Color1"].default_value = (1.0, 1.0, 1.0, 1.0)
-    brick.inputs["Color2"].default_value = (0.72, 0.72, 0.72, 1.0)
+    brick.inputs["Scale"].default_value = 34.0
+    brick.inputs["Mortar Size"].default_value = 0.04
+    brick.inputs["Mortar Smooth"].default_value = 0.015
+    brick.inputs["Brick Width"].default_value = 0.32
+    brick.inputs["Row Height"].default_value = 0.16
+    brick.inputs["Color1"].default_value = (0.95, 0.95, 0.95, 1.0)
+    brick.inputs["Color2"].default_value = (0.55, 0.55, 0.55, 1.0)
     brick.inputs["Mortar"].default_value = (0.0, 0.0, 0.0, 1.0)
 
     # Metallic / roughness variation across facade panels
     var_noise = nt.nodes.new("ShaderNodeTexNoise")
-    var_noise.inputs["Scale"].default_value = 6.5
+    var_noise.inputs["Scale"].default_value = 7.5
     var_noise.inputs["Detail"].default_value = 4.0
     metal_map = nt.nodes.new("ShaderNodeMapRange")
-    metal_map.inputs["To Min"].default_value = 0.58
-    metal_map.inputs["To Max"].default_value = 0.88
+    metal_map.inputs["To Min"].default_value = 0.62
+    metal_map.inputs["To Max"].default_value = 0.90
     rough_map = nt.nodes.new("ShaderNodeMapRange")
-    rough_map.inputs["To Min"].default_value = 0.09
-    rough_map.inputs["To Max"].default_value = 0.28
+    rough_map.inputs["To Min"].default_value = 0.08
+    rough_map.inputs["To Max"].default_value = 0.24
 
     nt.links.new(tc.outputs["Object"], brick.inputs["Vector"])
     nt.links.new(tc.outputs["Object"], var_noise.inputs["Vector"])
@@ -595,31 +595,31 @@ def _make_architectural_glass_material() -> bpy.types.Material:
 
     # Subtle facade panel bump
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.12
-    bump.inputs["Distance"].default_value = 0.02
+    bump.inputs["Strength"].default_value = 0.10
+    bump.inputs["Distance"].default_value = 0.015
     nt.links.new(brick.outputs["Color"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # Sparse warm interior office window lights (Voronoi + Noise masked by mullions)
+    # Small, dense warm interior city window pinpoints (Voronoi + Noise masked by mullions)
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 26.0
-    vor.inputs["Randomness"].default_value = 0.85
+    vor.inputs["Scale"].default_value = 68.0
+    vor.inputs["Randomness"].default_value = 0.90
 
     win_noise = nt.nodes.new("ShaderNodeTexNoise")
-    win_noise.inputs["Scale"].default_value = 22.0
-    win_noise.inputs["Detail"].default_value = 3.0
+    win_noise.inputs["Scale"].default_value = 38.0
+    win_noise.inputs["Detail"].default_value = 4.0
 
     win_mask_ramp = nt.nodes.new("ShaderNodeValToRGB")
-    win_mask_ramp.color_ramp.elements[0].position = 0.62
+    win_mask_ramp.color_ramp.elements[0].position = 0.54
     win_mask_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    win_mask_ramp.color_ramp.elements[1].position = 0.72
-    win_mask_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    win_mask_ramp.color_ramp.elements[1].position = 0.64
+    win_mask_ramp.color_ramp.elements[1].color = (0.85, 0.85, 0.85, 1.0)
 
     warm_ramp = nt.nodes.new("ShaderNodeValToRGB")
-    warm_ramp.color_ramp.elements[0].position = 0.15
-    warm_ramp.color_ramp.elements[0].color = (1.0, 0.68, 0.30, 1.0)
-    warm_ramp.color_ramp.elements[1].position = 0.85
-    warm_ramp.color_ramp.elements[1].color = (1.0, 0.86, 0.60, 1.0)
+    warm_ramp.color_ramp.elements[0].position = 0.0
+    warm_ramp.color_ramp.elements[0].color = (1.0, 0.72, 0.36, 1.0)
+    warm_ramp.color_ramp.elements[1].position = 0.32
+    warm_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
 
     mult1 = nt.nodes.new("ShaderNodeMix")
     mult1.data_type = "RGBA"
@@ -643,7 +643,7 @@ def _make_architectural_glass_material() -> bpy.types.Material:
     em_sock = get_socket(bsdf, ("Emission Color", "Emission"))
     if em_sock is not None:
         nt.links.new(mult2.outputs["Result"], em_sock)
-    set_socket(bsdf, ("Emission Strength",), 1.85)
+    set_socket(bsdf, ("Emission Strength",), 1.15)
     return mat
 
 
@@ -719,19 +719,19 @@ def build_layer_city(parent: bpy.types.Object, col: bpy.types.Collection) -> bpy
     mat_ground.use_nodes = True
     gnt = mat_ground.node_tree
     g_bsdf = gnt.nodes.get("Principled BSDF")
-    set_socket(g_bsdf, ("Base Color",), (0.008, 0.011, 0.018, 1.0))
-    set_socket(g_bsdf, ("Roughness",), 0.65)
+    set_socket(g_bsdf, ("Base Color",), (0.005, 0.007, 0.012, 1.0))
+    set_socket(g_bsdf, ("Roughness",), 0.72)
     g_brick = gnt.nodes.new("ShaderNodeTexBrick")
     g_brick.offset = 0.0
-    g_brick.inputs["Scale"].default_value = 14.0
-    g_brick.inputs["Mortar Size"].default_value = 0.045
-    g_brick.inputs["Color1"].default_value = (0.005, 0.007, 0.012, 1.0)
-    g_brick.inputs["Color2"].default_value = (0.005, 0.007, 0.012, 1.0)
-    g_brick.inputs["Mortar"].default_value = (1.0, 0.68, 0.30, 1.0)
+    g_brick.inputs["Scale"].default_value = 28.0
+    g_brick.inputs["Mortar Size"].default_value = 0.025
+    g_brick.inputs["Color1"].default_value = (0.003, 0.004, 0.008, 1.0)
+    g_brick.inputs["Color2"].default_value = (0.003, 0.004, 0.008, 1.0)
+    g_brick.inputs["Mortar"].default_value = (0.62, 0.42, 0.18, 1.0)
     g_em = get_socket(g_bsdf, ("Emission Color", "Emission"))
     if g_em is not None:
         gnt.links.new(g_brick.outputs["Color"], g_em)
-    set_socket(g_bsdf, ("Emission Strength",), 1.35)
+    set_socket(g_bsdf, ("Emission Strength",), 0.55)
     ground.data.materials.append(mat_ground)
 
     # Soft cool moonlight so architectural glass catches sky reflection
@@ -1517,7 +1517,7 @@ def _make_cosmic_web_sheet_material(name: str) -> bpy.types.Material:
     mix = nt.nodes.new("ShaderNodeMixShader")
     transp = nt.nodes.new("ShaderNodeBsdfTransparent")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 1.65
+    em.inputs["Strength"].default_value = 0.55
 
     tc = nt.nodes.new("ShaderNodeTexCoord")
     warp = nt.nodes.new("ShaderNodeTexNoise")
@@ -1536,11 +1536,11 @@ def _make_cosmic_web_sheet_material(name: str) -> bpy.types.Material:
     vor.inputs["Scale"].default_value = 3.2
     nt.links.new(mix_vec.outputs["Result"], vor.inputs["Vector"])
 
-    # Soft organic glow along curved Voronoi ridges
+    # Delicate gossamer glow along curved Voronoi ridges (~65% softer)
     fil_ramp = nt.nodes.new("ShaderNodeValToRGB")
     fil_ramp.color_ramp.elements[0].position = 0.0
-    fil_ramp.color_ramp.elements[0].color = (0.58, 0.58, 0.58, 1.0)
-    fil_ramp.color_ramp.elements[1].position = 0.16
+    fil_ramp.color_ramp.elements[0].color = (0.20, 0.20, 0.20, 1.0)
+    fil_ramp.color_ramp.elements[1].position = 0.11
     fil_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)
     nt.links.new(vor.outputs["Distance"], fil_ramp.inputs["Fac"])
 
@@ -1560,11 +1560,14 @@ def _make_cosmic_web_sheet_material(name: str) -> bpy.types.Material:
     nt.links.new(fil_ramp.outputs["Color"], alpha_mult.inputs[0])
     nt.links.new(vig.outputs["Color"], alpha_mult.inputs[1])
 
+    # Deep blue-violet edge gradient so filaments recede behind the warm core and stars
     col_ramp = nt.nodes.new("ShaderNodeValToRGB")
     col_ramp.color_ramp.elements[0].position = 0.0
-    col_ramp.color_ramp.elements[0].color = (0.92, 0.78, 0.54, 1.0)  # Warm cluster nodes
-    col_ramp.color_ramp.elements[1].position = 0.18
-    col_ramp.color_ramp.elements[1].color = (0.24, 0.38, 0.78, 1.0)  # Soft indigo filaments
+    col_ramp.color_ramp.elements[0].color = (0.76, 0.62, 0.42, 1.0)  # Subtle muted warm core
+    col_mid = col_ramp.color_ramp.elements.new(0.05)
+    col_mid.color = (0.14, 0.24, 0.56, 1.0)  # Deep indigo-blue
+    col_ramp.color_ramp.elements[-1].position = 0.14
+    col_ramp.color_ramp.elements[-1].color = (0.08, 0.06, 0.24, 1.0)  # Dark blue-violet edge
     nt.links.new(vor.outputs["Distance"], col_ramp.inputs["Fac"])
 
     nt.links.new(col_ramp.outputs["Color"], em.inputs["Color"])
